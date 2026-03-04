@@ -1,0 +1,50 @@
+# ─────────────────────────────────────────────
+# Podcast Dataset Factory — Configuration
+# ─────────────────────────────────────────────
+
+paths:
+  raw_audio:           "raw_audio"
+  processed_segments:  "processed_segments"
+  metadata:            "metadata"
+  embeddings_cache:    "metadata/embeddings_cache"
+  speaker_mapping:     "metadata/speaker_mapping/speaker_mapping.json"
+  exports:             "exports"
+  logs:                "logs"
+
+diarization:
+  model: "pyannote/speaker-diarization-3.1"
+  # HuggingFace token — set via HF_TOKEN env variable or .env file
+  hf_token_env: "HF_TOKEN"
+  # Minimum segment duration (seconds) to keep
+  min_segment_duration: 1.0
+  # Maximum segment duration for a single slice (seconds); longer segments are split
+  max_segment_duration: 30.0
+
+embeddings:
+  # pyannote wespeaker-resnet34 embedding model
+  model: "pyannote/wespeaker-voxceleb-resnet34-LM"
+  # Number of frames to sample per speaker for average embedding
+  frames_per_speaker: 20
+
+resolver:
+  # Cosine similarity threshold to match a new speaker to an existing global identity
+  match_threshold: 0.80
+  # Speakers appearing in fewer than this many episodes are labeled as "Guest"
+  recurring_min_episodes: 2
+  # KMeans fallback if first-time episode has N+ speakers with no prior mapping
+  kmeans_n_init: 10
+
+audio:
+  # Target sample rate for exported clips
+  sample_rate: 16000
+  # Audio format for exported clips
+  export_format: "wav"
+  # Fade in/out in milliseconds applied to each clip
+  fade_ms: 20
+
+ui:
+  # Number of "best" clips shown per global speaker in review panel
+  preview_clips_per_speaker: 5
+  # Minimum clip duration shown in UI (seconds)
+  ui_min_duration: 1.5
+  port: 8501

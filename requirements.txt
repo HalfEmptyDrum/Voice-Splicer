@@ -1,0 +1,27 @@
+# Core ML / Audio
+torch>=2.0.0
+torchaudio>=2.0.0
+pyannote.audio>=3.1.0
+speechbrain>=1.0.0
+
+# Audio processing
+pydub>=0.25.1
+librosa>=0.10.0
+soundfile>=0.12.1
+
+# ML / Math
+numpy>=1.24.0
+scikit-learn>=1.3.0
+scipy>=1.11.0
+
+# Storage / Serialization
+h5py>=3.9.0
+
+# UI
+streamlit>=1.35.0
+streamlit-audio-player>=0.0.5
+
+# Utils
+tqdm>=4.66.0
+python-dotenv>=1.0.0
+loguru>=0.7.0
