@@ -1,7 +1,7 @@
-# Podcast Dataset Factory
+# Dataset Factory
 
-Turns a raw `.wav` podcast file into per-speaker folders of clean audio clips.
-Resolves speaker identities across episodes and provides a browser UI for reviewing and labeling.
+Turns a raw `.wav` file into per-speaker folders of clean audio clips.
+Resolves speaker identities across files and provides a browser UI for reviewing and labeling.
 
 ## How it works
 
